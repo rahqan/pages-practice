@@ -2,6 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
 <title>Box Connect Mfg</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Jost:wght@400;500&display=swap">
@@ -104,7 +105,15 @@ var DRAFT=false;
 var HERO={photo:'a_open',video:'film.mp4',poster:'film',alt:'A white box opens, the foam unfolds, and a wooden watch box is lifted out and opened'};
 var ALL=[
  {t:'Wooden boxes',d:'Lacquered, polished and lined, for watches, jewellery and gifts.',p:[
-  {n:'Lacquered watch box',m:[['a_closed_clean','Closed'],['a_open','Open'],['a_top','Croc-texture lid'],['a_cushion','Cushion for the watch'],['a_foam','Packed in foam'],['a_white','Outer box'],['a_set','Outer box, opened','100% 50%']]}]},
+  {n:'Lacquered watch box',m:[['a_closed_clean','Closed'],['a_open','Open'],['a_top','Croc-texture lid'],['a_side_clean','Open, from the side'],['a_foam','Packed in foam'],['a_white','Outer box'],['a_set_clean','Outer box, opened']]},
+  {n:'Red gloss box',m:[['web/wood-red-1','Closed, with lock and key'],['web/wood-red-2','Mirror and ring rolls inside']]},
+  {n:'Blue lacquer box',m:[['web/wood-blue-1','Closed'],['web/wood-blue-2','Open'],['web/wood-blue-3','Outer box']]},
+  {n:'Black lacquer box',m:[['web/wood-black-1','Closed'],['web/wood-black-2','Open'],['web/wood-black-3','Outer box']]},
+  {n:'Cherry box',m:[['web/wood-cherry-1','Closed'],['web/wood-cherry-2','Velvet inside']]},
+  {n:'Burl wood chest',m:[['web/wood-burl-1','Curved lid, metal clasp']]},
+  {n:'Inlaid lid box',m:[['web/wood-inlay-1','Two woods, one lid']]},
+  {n:'Single watch box',m:[['web/wood-rosewatch-1','Open']]},
+  {n:'Glass-lid watch case',m:[['web/wood-glass-1','Open, with lock']]}]},
  {t:'Display props',d:'Busts, stands and trays for showrooms and counters.',p:[
   {n:'Necklace busts',m:[['dp_busts','']]},
   {n:'Choker bust',m:[['dp_choker','']]},
@@ -114,17 +123,43 @@ var ALL=[
   {n:'Ring tray',m:[['dp_ringtray','']]},
   {n:'Earring stand',m:[['dp_earring','']]},
   {n:'Chain tray',m:[['dp_chaintray','']]}]},
- {t:'Jewellery boxes',d:'Moulded plastic bodies wrapped in premium paper or rexin, lined in velvet.',p:[]},
+ {t:'Jewellery boxes',d:'Moulded plastic bodies wrapped in premium paper or rexin, lined in velvet.',p:[
+  {n:'Ring box',m:[['web/jew-ring-1','Closed'],['web/jew-ring-2','Open'],['web/jew-ring-3','In navy'],['web/jew-ring-4','Outer box']]},
+  {n:'Couple ring box',m:[['web/jew-pair-1','Closed'],['web/jew-pair-2','Open'],['web/jew-pair-3','In green'],['web/jew-pair-4','Outer box']]},
+  {n:'Pendant box',m:[['web/jew-pend-1','Closed'],['web/jew-pend-2','Open'],['web/jew-pend-3','Velvet pad'],['web/jew-pend-4','Outer box']]},
+  {n:'Necklace box',m:[['web/jew-neck-1','Closed'],['web/jew-neck-2','Open, with a full set'],['web/jew-neck-3','In black']]},
+  {n:'Earring box',m:[['web/jew-ear-1','Open'],['web/jew-ear-2','In green']]},
+  {n:'Octagon ring box',m:[['web/jew-oct-1','In red'],['web/jew-oct-2','In navy'],['web/jew-oct-3','In black']]},
+  {n:'Heart ring box',m:[['web/jew-heart-1','Closed'],['web/jew-heart-2','Open'],['web/jew-heart-3','In navy'],['web/jew-heart-4','In red, with outer box']]},
+  {n:'Classic ring box',m:[['web/jew-slot-1','In red'],['web/jew-slot-2','In navy'],['web/jew-slot-3','In brown'],['web/jew-slot-4','In black']]},
+  {n:'Matching set',m:[['web/jew-set-3','Pendant and ring'],['web/jew-set-2','Ring'],['web/jew-set-1','Open']]}]},
  {t:'Cardboard boxes',d:'Gift and presentation boxes in board and paper, where the finish matters.',p:[
   {n:'Satin ribbon box',m:[['t2c','Closed'],['t2o','Open']]},
   {n:'Textured paper box',m:[['t2c2','Closed'],['t2o2','Open']]},
   {n:'Rigid box',m:[['t1c','Closed'],['t1o','Open']]},
   {n:'Hinged lid box',m:[['t1c2','Closed'],['t1o2','Open']]}]},
- {t:'Suiting boxes',d:'Long MDF and board boxes in rexin, velvet and printed paper, for suit lengths and fabric sets.',p:[]},
- {t:'Rexin and MDF boxes',d:'A rigid MDF body, wrapped in rexin or textured leatherette.',p:[]}
+ {t:'Suiting boxes',d:'Long MDF and board boxes in rexin, velvet and printed paper, for suit lengths and fabric sets.',p:[
+  {n:'Printed window box',m:[['web/suit-navy-1','Closed'],['web/suit-navy-2','Open, with fabric'],['web/suit-navy-3','Second colour'],['web/suit-navy-4','Third colour']]},
+  {n:'Velvet suit box',m:[['web/suit-velvet-1','Open, with two lengths'],['web/suit-velvet-2','With its printed sleeve','0% 50%']]},
+  {n:'Long presentation box',m:[['web/suit-long-1','Open, with a full suit length']]},
+  {n:'Rexin carry case',m:[['web/suit-case-1','Front, with handle'],['web/suit-case-2','Lying flat'],['web/suit-case-3','Standing'],['web/suit-case-4','From the side']]},
+  {n:'Envelope flap box',m:[['web/suit-flap-1','Closed'],['web/suit-flap-2','Front'],['web/suit-flap-3','Open, with compartments']]},
+  {n:'Folding rexin box',m:[['web/suit-fold-1','Closed'],['web/suit-fold-2','Unfolded'],['web/suit-fold-3','Folds flat'],['web/suit-fold-4','Grain, up close']]},
+  {n:'Fabric and accessory box',m:[['web/suit-tray-1','Open, with inner trays']]},
+  {n:'Two-part suit box',m:[['web/suit-split-1','Open, with ribbon'],['web/suit-split-2','From the side']]},
+  {n:'Rexin window box',m:[['web/suit-window-1','Closed']]}]},
+ {t:'Rexin and MDF boxes',d:'A rigid MDF body, wrapped in rexin or textured leatherette.',p:[
+  {n:'Trunk box with handle',m:[['web/mdf-trunk-1','Brass handle and studs']]},
+  {n:'Croc-texture box',m:[['web/mdf-croc-2','Black'],['web/mdf-croc-1','Navy, slim case']]},
+  {n:'Quilted box',m:[['web/mdf-quilt-1','Closed'],['web/mdf-quilt-2','Lid lifting'],['web/mdf-quilt-3','Satin lining']]},
+  {n:'Clasp box',m:[['web/mdf-colours-1','Four colours']]},
+  {n:'Trousseau cases',m:[['web/mdf-case-1','Set of two']]},
+  {n:'Studded trunk box',m:[['web/mdf-trunk-2','Metal clasp']]},
+  {n:'Cane panel box',m:[['web/mdf-cane-1','Open']]},
+  {n:'Grey rexin box',m:[['web/mdf-grey-1','Metal clasp']]}]}
 ];
 ALL.forEach(function(c){
- c.p.forEach(function(p){p.m=p.m.map(function(x){return x.slot?x:{f:x[0],c:x[1],pos:x[2]}}).filter(function(x){return DRAFT||!(x.slot||/^web\//.test(x.f))})});
+ c.p.forEach(function(p){p.m=p.m.map(function(x){return x.slot?x:{f:x[0],c:x[1],pos:x[2]}}).filter(function(x){return DRAFT||!(x.slot)})});
  c.p=c.p.filter(function(p){return p.m.length&&(DRAFT||!p.draft)});
  if(c.p.length&&c.soon&&DRAFT)c.p.push({n:c.soon,soon:1,m:[{slot:'Your next shoot goes here'}]});
 });
@@ -152,7 +187,7 @@ P.innerHTML='<div class="hero"><div class="kick">Box Connect Mfg · Bhiwandi</di
  '<label for="n">Name</label><input id="n" autocomplete="name"><label for="e">Email</label><input id="e" type="email" autocomplete="email">'+
  '<label for="c">Company</label><input id="c" autocomplete="organization"><label for="m">What are you packing?</label><textarea id="m" rows="3"></textarea>'+
  '<input class="hp" id="w" tabindex="-1" aria-hidden="true" autocomplete="off"><p class="note">We use your details only to reply to this enquiry.</p><button class="go" type="submit">Send enquiry</button><div class="ok" id="ok" hidden></div></form></div>'+
- '<div class="foot"><b>Box Connect Mfg</b>Bhiwandi, Maharashtra<br>'+MAIL+'<br>Made on order</div>';
+ '<div class="foot"><b>Box Connect Mfg</b>Bhiwandi, Maharashtra<br>'+MAIL+'<br>Made on order<br><br>Draft for layout. Many photos are stand-ins, not our boxes.</div>';
 document.getElementById('out').appendChild(P);
 
 /* film at the top: plays once on a tap and stays on its last picture. It never starts by itself. */
