@@ -23,18 +23,23 @@ body{margin:0;background:var(--sbg);
 .phone :focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .hp{position:absolute;left:-9999px}
 .kick{font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:var(--acc)}
-.hero{padding:calc(36px + env(safe-area-inset-top,0px)) 22px 0;text-align:center}
-.hero h1{font:italic 500 2.1rem/1.12 var(--disp);margin-top:12px;text-wrap:balance}
+/* The landing fills the first screen. Its colour is the film's own backdrop, so the box stands on the page and no rectangle shows. A new film needs its backdrop colour here. */
+.hero{display:flex;flex-direction:column;min-height:min(calc(100vh - 64px),780px);min-height:min(calc(100svh - 64px),780px);padding:calc(22px + env(safe-area-inset-top,0px)) 22px 0;text-align:center;background:linear-gradient(#F0EFEA 55%,var(--bg))}
+.hero .kick{margin-bottom:auto}
+.phone .hero h1{font:italic 500 2.7rem/1.04 var(--disp);margin-top:18px;text-wrap:balance}
 .vid{width:calc(100% + 44px);margin:6px -22px 0;aspect-ratio:1/1;
   -webkit-mask-image:linear-gradient(#0000,#000 14%,#000 94%,#0000);mask-image:linear-gradient(#0000,#000 14%,#000 94%,#0000)}
 .vid img,.vid video{display:block;width:100%;height:100%;object-fit:cover}
-.vid.film{aspect-ratio:4/3;position:relative;cursor:pointer;-webkit-mask-image:linear-gradient(#0000,#000 14%,#000 99%,#0000);mask-image:linear-gradient(#0000,#000 14%,#000 99%,#0000)}
-.phone .fb{display:block;margin:0 auto;min-height:44px;padding:0 16px;border:0;background:none;color:var(--acc);font-size:1rem;text-decoration:underline;text-underline-offset:4px;transition:opacity .25s}
-.fb.busy{opacity:0}
+.vid.film{aspect-ratio:4/3;flex:none;margin:8px -22px 0;position:relative;cursor:pointer;-webkit-mask-image:linear-gradient(#0000,#000 12%,#000 80%,#0000),radial-gradient(ellipse 40% 24% at 42% 84%,#000 62%,#0000);mask-image:linear-gradient(#0000,#000 12%,#000 80%,#0000),radial-gradient(ellipse 40% 24% at 42% 84%,#000 62%,#0000)} /* edges melt into the page; the oval keeps the front corner of the open box solid */
+.film .cv{position:absolute;inset:0;transition:opacity .6s}
+.film.run .cv{opacity:0;transition:opacity .15s}
+/* shows only when the film is paused; its space is always kept, so nothing jumps */
+.phone .fb{display:block;width:calc(100% + 44px);margin:0 -22px auto;min-height:64px;padding:0 16px;border:0;border-radius:0;background:none;color:var(--acc);font-size:1rem;text-decoration:underline;text-underline-offset:4px}
+.phone .fb[hidden]{color:#0000;text-decoration:none;pointer-events:none}
 
-.phone .range{margin-top:56px;text-align:center}
+.phone .range{margin-top:18px;text-align:center}
 /* Each category: the main box fills the width of the screen, its name and photo count under it, then every other box of that kind.
-   Nothing on the page moves unless it is tapped, and the main box never changes size. */
+   Only the film at the top moves by itself; everything else waits for a tap or swipe, and the main box never changes size. */
 .story{margin-top:26px;padding:0 20px;display:grid;gap:64px}
 .srow{min-width:0}
 .bx{position:relative;border-radius:14px;overflow:hidden;background:var(--mat);padding-top:86px}
@@ -49,7 +54,7 @@ body{margin:0;background:var(--sbg);
 .d{color:var(--mute)}.phone .d{font-size:.92rem;line-height:1.4;margin-top:8px}
 .sl{position:absolute;inset:0;opacity:0;visibility:hidden;background:var(--mat)}
 .sl.prev{opacity:1;visibility:visible;z-index:1}
-.sl.act{opacity:1;visibility:visible;z-index:2;transition:opacity .55s}
+.sl.act{opacity:1;visibility:visible;z-index:2;transition:opacity .2s}
 .sl.first{transition:none}
 .sl img,.sl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
 .mul{mix-blend-mode:multiply;filter:brightness(1.02)}
@@ -101,7 +106,7 @@ body{margin:0;background:var(--sbg);
 
 <script>
 var DRAFT=false;
-/* The top of the page. With a name in video, the film in assets/ shows there and plays only when it is tapped. With video:'' the photo shows instead. */
+/* The top of the page. With a name in video, the film in assets/ shows there and keeps rolling; a tap pauses it. With video:'' the photo shows instead. */
 var HERO={photo:'a_open',video:'film.mp4',poster:'film',alt:'A white box opens, the foam unfolds, and a wooden watch box is lifted out and opened'};
 var ALL=[
  {t:'Wooden boxes',d:'Lacquered, polished and lined, for watches, jewellery and gifts.',p:[
@@ -180,7 +185,7 @@ function row(c,i){
   '<p class="d">'+c.d+'</p><button class="lk" type="button">Enquire about this</button></section>';
 }
 var P=document.createElement('div');P.className='phone';
-P.innerHTML='<div class="hero"><div class="kick">Box Connect Mfg · Bhiwandi</div><h1>Packaging for pieces worth showing.</h1><div class="vid'+(HERO.video?' film':'')+'">'+(HERO.video?'<video src="assets/'+HERO.video+'" poster="assets/'+HERO.poster+'.jpg" muted playsinline preload="auto" aria-label="'+HERO.alt+'"></video></div><button class="fb" type="button">Open the box</button>':'<img src="assets/'+HERO.photo+'.jpg" alt="'+HERO.alt+'"></div>')+'</div>'+
+P.innerHTML='<div class="hero"><div class="kick">Box Connect Mfg · Bhiwandi</div><h1>Packaging for pieces worth showing.</h1><div class="vid'+(HERO.video?' film':'')+'">'+(HERO.video?'<video src="assets/'+HERO.video+'" poster="assets/'+HERO.poster+'.jpg" muted playsinline preload="none" aria-label="'+HERO.alt+'"></video><img class="cv" src="assets/'+HERO.poster+'.jpg" alt="" draggable="false" fetchpriority="high"></div><button class="fb" type="button" hidden>Play</button>':'<img src="assets/'+HERO.photo+'.jpg" alt="'+HERO.alt+'"></div>')+'</div>'+
  '<p class="kick range">Our range</p><div class="story" id="story">'+CATS.map(row).join('')+'</div>'+
  (MORE.length?'<div class="more"><h2>Also available</h2>'+MORE.map(function(c){return '<div><h3>'+c.t+'</h3><p>'+c.d+'</p><button class="lk" type="button" data-t="'+c.t+'">Enquire about this</button></div>'}).join('')+'</div>':'')+
  '<div class="formwrap"><h2>Write to us</h2><form id="f" novalidate>'+
@@ -190,13 +195,30 @@ P.innerHTML='<div class="hero"><div class="kick">Box Connect Mfg · Bhiwandi</di
  '<div class="foot"><b>Box Connect Mfg</b>Bhiwandi, Maharashtra<br>'+MAIL+'<br>Made on order<br><br>Draft for layout. Many photos are stand-ins, not our boxes.</div>';
 document.getElementById('out').appendChild(P);
 
-/* film at the top: plays once on a tap and stays on its last picture. It never starts by itself. */
+/* film at the top: rolls round and round without sound while it is on the screen. A tap pauses it, another tap carries on.
+   The cover is a normal picture over the film. It lifts only when the film is truly moving, because iPhones show an empty space for a film
+   that has not been played, and it fades back in between two rounds so the box closes softly instead of jumping.
+   If the phone does not allow it to start (Low Power Mode, data saver, reduced motion), the cover stays and a small Play link shows. */
 (function(){
- var v=P.querySelector('.film video'),b=P.querySelector('.fb');if(!v)return;
- function rest(){b.classList.remove('busy');b.textContent=v.ended?'Open again':'Open the box'}
- function go(){if(!v.paused)return;v.currentTime=0;b.classList.add('busy');var q=v.play();if(q)q.catch(rest)}
- v.addEventListener('loadedmetadata',function(){if(v.paused)v.currentTime=.01},{once:true}); /* shows the film's own first picture in place of the softer cover */
- v.addEventListener('click',go);b.addEventListener('click',go);v.addEventListener('ended',rest);v.addEventListener('pause',rest);
+ var f=P.querySelector('.film'),b=P.querySelector('.fb');if(!f)return;
+ var v=f.querySelector('video'),net=navigator.connection,still=reduce||!!(net&&net.saveData),inView=false,t=0;
+ v.muted=v.defaultMuted=true;f.tabIndex=0;f.setAttribute('role','button');
+ function label(){b.hidden=!still;b.tabIndex=-1;b.setAttribute('aria-hidden','true');f.setAttribute('aria-label',HERO.alt+(still?'. Play':'. Pause'))}
+ function lift(){if(!v.paused)f.classList.add('run')}
+ function roll(){clearTimeout(t);if(still||!inView||document.hidden)return;
+  if(v.ended)return again();
+  if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(lift);
+  var q=v.play();if(q)q.catch(function(e){if(e.name==='NotAllowedError'){still=true;label()}})}
+ function again(){f.classList.remove('run');t=setTimeout(function(){v.currentTime=0;t=setTimeout(roll,60)},600)} /* cover in, film back to the start */
+ function tap(){still=!still;label();if(still){clearTimeout(t);v.pause()}else roll()}
+ f.addEventListener('click',tap);b.addEventListener('click',tap);
+ f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}});
+ v.addEventListener('timeupdate',function(){if(v.currentTime>0&&!v.ended)lift()});
+ v.addEventListener('ended',function(){clearTimeout(t);t=setTimeout(function(){if(!still)again()},1800)}); /* rest on the open box first */
+ function seen(on){inView=on;if(on)roll();else{clearTimeout(t);v.pause()}}
+ document.addEventListener('visibilitychange',function(){if(document.hidden)v.pause();else roll()});
+ label();
+ if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen(es[es.length-1].isIntersecting)},{threshold:.2}).observe(f);else seen(true);
 })();
 
 /* form */
@@ -238,11 +260,14 @@ function show(i,k){
   if(s.cur){var ov=vid_(s);if(ov)ov.pause();s.cur.classList.remove('act');s.cur.classList.add('prev')}
   s.stack.classList.toggle('soft',!x.slot&&!blend(x));d.classList.toggle('first',!s.cur);void d.offsetWidth;d.classList.add('act');s.cur=d;
   var v=vid_(s);if(v){v.currentTime=0;play(s)}
-  if(n>1&&k>0)slide(s,i,j,(k+1)%n);
+  var q=near(s,1);slide(s,i,q[0],q[1]);if(k>0&&k+2<n)slide(s,i,j,k+2); /* the next photo is ready before it is asked for */
  }
  if(im&&im.decode&&!(im.complete&&im.naturalWidth))im.decode().then(go,go);else go();
 }
 function step(s,by){var n=piece(s.i,pick[s.i]).m.length;if(n>1)show(s.i,(at[s.i]+by+n)%n)}
+/* A swipe goes photo by photo, then on to the next box in the row (or back to the one before), and round again after the last. A tap stays inside the box. */
+function near(s,by){var c=CATS[s.i].p,j=pick[s.i],k=at[s.i]+by;if(k>=0&&k<c[j].m.length)return [j,k];j=(j+by+c.length)%c.length;return [j,by>0?0:c[j].m.length-1]}
+function move(s,by){var q=near(s,by);if(q[0]!==pick[s.i]){pick[s.i]=q[0];mark(s);centre(s.el.querySelectorAll('.th')[q[0]],true)}show(s.i,q[1])}
 function centre(b,smooth){var sp=b.parentNode;sp.scrollTo({left:b.offsetLeft-(sp.clientWidth-b.offsetWidth)/2,behavior:smooth&&!reduce?'smooth':'auto'})}
 function mark(s){s.el.querySelectorAll('.th').forEach(function(x,j){x.setAttribute('aria-current',j===pick[s.i])})}
 /* A photo changes only on a clean tap (next) or a clear sideways swipe (next or back). There are no timers.
@@ -250,10 +275,11 @@ function mark(s){s.el.querySelectorAll('.th').forEach(function(x,j){x.setAttribu
 function wire(s,i){
  var sx=null,sy=0,swiped=false,el=s.stack;
  el.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY;swiped=false});
- el.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=null;swiped=Math.abs(dx)>10||Math.abs(dy)>10;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5)step(s,dx<0?1:-1)});
+ el.addEventListener('pointermove',function(e){if(sx===null)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>22&&Math.abs(dx)>Math.abs(dy)*1.5){sx=null;swiped=true;move(s,dx<0?1:-1)}}); /* one photo per swipe, without waiting for the finger to lift */
+ el.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=null;swiped=Math.abs(dx)>10||Math.abs(dy)>10});
  el.addEventListener('pointercancel',function(){sx=null;swiped=true});
  el.addEventListener('click',function(){if(swiped){swiped=false;return}step(s,1)});
- el.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight'||k==='Enter'||k===' '){e.preventDefault();step(s,1)}else if(k==='ArrowLeft'){e.preventDefault();step(s,-1)}});
+ el.addEventListener('keydown',function(e){var k=e.key;if(k==='Enter'||k===' '){e.preventDefault();step(s,1)}else if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();move(s,k==='ArrowRight'?1:-1)}});
 }
 S.forEach(function(s,i){
  wire(s,i);
