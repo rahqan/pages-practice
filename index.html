@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Box Connect Mfg</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo-cube.svg">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Jost:wght@400;500&display=swap">
 <style>
@@ -23,21 +24,21 @@ body{margin:0;background:var(--sbg);
 .phone :focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .hp{position:absolute;left:-9999px}
 .kick{font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:var(--acc)}
-/* The landing fills the first screen. Its colour is the film's own backdrop, so the box stands on the page and no rectangle shows. A new film needs its backdrop colour here. */
-.hero{display:flex;flex-direction:column;min-height:min(calc(100vh - 64px),780px);min-height:min(calc(100svh - 64px),780px);padding:calc(22px + env(safe-area-inset-top,0px)) 22px 0;text-align:center;background:linear-gradient(#F0EFEA 55%,var(--bg))}
-.hero .kick{margin-bottom:auto}
-.phone .hero h1{font:italic 500 2.7rem/1.04 var(--disp);margin-top:18px;text-wrap:balance}
+/* The landing: a slim logo, then the box straight away, the line under it. Its colour is the film's own backdrop, so the box stands on the page and no rectangle shows. A new film needs its backdrop colour here. */
+.hero{display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top,0px)) 22px 0;text-align:center;background:linear-gradient(#F0EFEA 55%,var(--bg))}
+.hero .logo{display:block;width:272px;height:auto;margin:0 auto}
+.phone .hero h1{font:italic 500 1.75rem/1.12 var(--disp);margin-top:2px;text-wrap:balance}
 .vid{width:calc(100% + 44px);margin:6px -22px 0;aspect-ratio:1/1;
   -webkit-mask-image:linear-gradient(#0000,#000 14%,#000 94%,#0000);mask-image:linear-gradient(#0000,#000 14%,#000 94%,#0000)}
 .vid img,.vid video{display:block;width:100%;height:100%;object-fit:cover}
-.vid.film{aspect-ratio:4/3;flex:none;margin:8px -22px 0;position:relative;cursor:pointer;-webkit-mask-image:linear-gradient(#0000,#000 12%,#000 80%,#0000),radial-gradient(ellipse 40% 24% at 42% 84%,#000 62%,#0000);mask-image:linear-gradient(#0000,#000 12%,#000 80%,#0000),radial-gradient(ellipse 40% 24% at 42% 84%,#000 62%,#0000)} /* edges melt into the page; the oval keeps the front corner of the open box solid */
+.vid.film{aspect-ratio:4/3;flex:none;margin:0 -22px 0;position:relative;cursor:pointer;-webkit-mask-image:linear-gradient(#0000,#000 12%,#000 80%,#0000),radial-gradient(ellipse 40% 24% at 42% 84%,#000 62%,#0000);mask-image:linear-gradient(#0000,#000 12%,#000 80%,#0000),radial-gradient(ellipse 40% 24% at 42% 84%,#000 62%,#0000)} /* edges melt into the page; the oval keeps the front corner of the open box solid */
 .film .cv{position:absolute;inset:0;transition:opacity .6s}
 .film.run .cv{opacity:0;transition:opacity .15s}
 /* shows only when the film is paused; its space is always kept, so nothing jumps */
-.phone .fb{display:block;width:calc(100% + 44px);margin:0 -22px auto;min-height:64px;padding:0 16px;border:0;border-radius:0;background:none;color:var(--acc);font-size:1rem;text-decoration:underline;text-underline-offset:4px}
+.phone .fb{display:block;width:calc(100% + 44px);margin:0 -22px;min-height:44px;padding:0 16px;border:0;border-radius:0;background:none;color:var(--acc);font-size:1rem;text-decoration:underline;text-underline-offset:4px}
 .phone .fb[hidden]{color:#0000;text-decoration:none;pointer-events:none}
 
-.phone .range{margin-top:18px;text-align:center}
+.phone .range{margin-top:10px;text-align:center}
 /* Each category: the main box fills the width of the screen, its name and photo count under it, then every other box of that kind.
    Only the film at the top moves by itself; everything else waits for a tap or swipe, and the main box never changes size. */
 .story{margin-top:26px;padding:0 20px;display:grid;gap:64px}
@@ -46,7 +47,8 @@ body{margin:0;background:var(--sbg);
 .bx h2{position:absolute;left:20px;top:18px;width:11rem;font:italic 500 1.75rem/1.08 var(--disp);z-index:4}
 .op{position:absolute;right:8px;top:8px;z-index:5;min-height:44px;padding:0 12px;border:0;background:none;color:var(--acc);text-decoration:underline;text-underline-offset:3px}
 .phone .op{font-size:.9rem}
-.stack{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:var(--mat);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stack{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:var(--mat);touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.zoomed .stack{touch-action:auto} /* zoomed in with two fingers: the phone pans the photo freely, a drag no longer changes it */
 .many .stack{cursor:pointer}
 /* soft top for photos that have their own backdrop; cut-out photos (mul) melt into the card without it */
 .soft{-webkit-mask-image:linear-gradient(#0000,#000 5%);mask-image:linear-gradient(#0000,#000 5%)} /* keep it short: tall trays start 7% down, a longer fade washes them out */
@@ -98,7 +100,8 @@ body{margin:0;background:var(--sbg);
 .go{margin-top:12px;width:100%;background:var(--btn);color:var(--btnfg);border:0;padding:14px;letter-spacing:.2em;text-transform:uppercase;font-size:.74rem;font-weight:500;border-radius:var(--r)}
 .ok{margin-top:12px;padding:12px;border:1px solid var(--ink);font-size:.85rem}
 .foot{text-align:center;padding:30px 24px 32px;font-size:.82rem;color:var(--mute)}
-.foot b{display:block;color:var(--ink);font-weight:500;letter-spacing:.2em;text-transform:uppercase;margin-bottom:4px}
+.foot img{display:block;margin:0 auto 14px}
+.foot b{display:block;text-wrap:balance;color:var(--ink);font-weight:500;letter-spacing:.2em;text-transform:uppercase;margin-bottom:4px}
 @media (prefers-reduced-motion:reduce){.sl.act,.sl img,.op,.in{transition:none}}
 </style></head><body>
 
@@ -110,6 +113,7 @@ var DRAFT=false;
 var HERO={photo:'a_open',video:'film.mp4',poster:'film',alt:'A white box opens, the foam unfolds, and a wooden watch box is lifted out and opened'};
 var ALL=[
  {t:'Wooden boxes',d:'Lacquered, polished and lined, for watches, jewellery and gifts.',p:[
+  {n:'Long watch box',m:[['real/wood-closed','Closed'],['real/wood-open','Open'],['real/wood-side','Open, from the side'],['real/wood-top','Lid, from above'],['real/wood-hinges','Hinges at the back'],['real/wood-side-2','Open, from the other side'],['real/wood-lid-up','Lid raised']]},
   {n:'Lacquered watch box',m:[['a_closed_clean','Closed'],['a_open','Open'],['a_top','Croc-texture lid'],['a_side_clean','Open, from the side'],['a_foam','Packed in foam'],['a_white','Outer box'],['a_set_clean','Outer box, opened']]},
   {n:'Red gloss box',m:[['web/wood-red-1','Closed, with lock and key'],['web/wood-red-2','Mirror and ring rolls inside']]},
   {n:'Blue lacquer box',m:[['web/wood-blue-1','Closed'],['web/wood-blue-2','Open'],['web/wood-blue-3','Outer box']]},
@@ -144,6 +148,9 @@ var ALL=[
   {n:'Rigid box',m:[['t1c','Closed'],['t1o','Open']]},
   {n:'Hinged lid box',m:[['t1c2','Closed'],['t1o2','Open']]}]},
  {t:'Suiting boxes',d:'Long MDF and board boxes in rexin, velvet and printed paper, for suit lengths and fabric sets.',p:[
+  {n:'Red suede box',m:[['real/suede-closed','Closed'],['real/suede-open','Open'],['real/suede-side','Open, from the side'],['real/suede-top','Lid, from above'],['real/suede-side-2','Open, from the other side'],['real/suede-lid-up','Lid raised']]},
+  {n:'Brown check rexin box',m:[['real/check-closed','Closed'],['real/check-open','Open'],['real/check-side','Open, from the side'],['real/check-top','Lid, from above'],['real/check-side-2','Open, from the other side'],['real/check-lid-up','Lid raised']]},
+  {n:'Navy croc rexin box',m:[['real/croc-closed','Closed'],['real/croc-open','Open'],['real/croc-side','Open, from the side'],['real/croc-top','Lid, from above'],['real/croc-side-2','Open, from the other side'],['real/croc-lid-up','Lid raised']]},
   {n:'Printed window box',m:[['web/suit-navy-1','Closed'],['web/suit-navy-2','Open, with fabric'],['web/suit-navy-3','Second colour'],['web/suit-navy-4','Third colour']]},
   {n:'Velvet suit box',m:[['web/suit-velvet-1','Open, with two lengths'],['web/suit-velvet-2','With its printed sleeve','0% 50%']]},
   {n:'Long presentation box',m:[['web/suit-long-1','Open, with a full suit length']]},
@@ -154,6 +161,8 @@ var ALL=[
   {n:'Two-part suit box',m:[['web/suit-split-1','Open, with ribbon'],['web/suit-split-2','From the side']]},
   {n:'Rexin window box',m:[['web/suit-window-1','Closed']]}]},
  {t:'Rexin and MDF boxes',d:'A rigid MDF body, wrapped in rexin or textured leatherette.',p:[
+  {n:'Brown check rexin box',m:[['real/check-closed','Closed'],['real/check-open','Open'],['real/check-side','Open, from the side'],['real/check-top','Lid, from above'],['real/check-side-2','Open, from the other side'],['real/check-lid-up','Lid raised']]},
+  {n:'Navy croc rexin box',m:[['real/croc-closed','Closed'],['real/croc-open','Open'],['real/croc-side','Open, from the side'],['real/croc-top','Lid, from above'],['real/croc-side-2','Open, from the other side'],['real/croc-lid-up','Lid raised']]},
   {n:'Trunk box with handle',m:[['web/mdf-trunk-1','Brass handle and studs']]},
   {n:'Croc-texture box',m:[['web/mdf-croc-2','Black'],['web/mdf-croc-1','Navy, slim case']]},
   {n:'Quilted box',m:[['web/mdf-quilt-1','Closed'],['web/mdf-quilt-2','Lid lifting'],['web/mdf-quilt-3','Satin lining']]},
@@ -185,14 +194,14 @@ function row(c,i){
   '<p class="d">'+c.d+'</p><button class="lk" type="button">Enquire about this</button></section>';
 }
 var P=document.createElement('div');P.className='phone';
-P.innerHTML='<div class="hero"><div class="kick">Box Connect Mfg · Bhiwandi</div><h1>Packaging for pieces worth showing.</h1><div class="vid'+(HERO.video?' film':'')+'">'+(HERO.video?'<video src="assets/'+HERO.video+'" poster="assets/'+HERO.poster+'.jpg" muted playsinline preload="none" aria-label="'+HERO.alt+'"></video><img class="cv" src="assets/'+HERO.poster+'.jpg" alt="" draggable="false" fetchpriority="high"></div><button class="fb" type="button" hidden>Play</button>':'<img src="assets/'+HERO.photo+'.jpg" alt="'+HERO.alt+'"></div>')+'</div>'+
+P.innerHTML='<div class="hero"><img class="logo" src="assets/logo-wide.svg" width="3306" height="472" alt="Box Connect Manufacturing Private Limited" draggable="false"><div class="vid'+(HERO.video?' film':'')+'">'+(HERO.video?'<video src="assets/'+HERO.video+'" poster="assets/'+HERO.poster+'.jpg" muted playsinline preload="none" aria-label="'+HERO.alt+'"></video><img class="cv" src="assets/'+HERO.poster+'.jpg" alt="" draggable="false" fetchpriority="high"></div><h1>Packaging for pieces worth showing.</h1><button class="fb" type="button" hidden>Play</button>':'<img src="assets/'+HERO.photo+'.jpg" alt="'+HERO.alt+'"></div><h1>Packaging for pieces worth showing.</h1>')+'</div>'+
  '<p class="kick range">Our range</p><div class="story" id="story">'+CATS.map(row).join('')+'</div>'+
  (MORE.length?'<div class="more"><h2>Also available</h2>'+MORE.map(function(c){return '<div><h3>'+c.t+'</h3><p>'+c.d+'</p><button class="lk" type="button" data-t="'+c.t+'">Enquire about this</button></div>'}).join('')+'</div>':'')+
  '<div class="formwrap"><h2>Write to us</h2><form id="f" novalidate>'+
  '<label for="n">Name</label><input id="n" autocomplete="name"><label for="e">Email</label><input id="e" type="email" autocomplete="email">'+
  '<label for="c">Company</label><input id="c" autocomplete="organization"><label for="m">What are you packing?</label><textarea id="m" rows="3"></textarea>'+
  '<input class="hp" id="w" tabindex="-1" aria-hidden="true" autocomplete="off"><p class="note">We use your details only to reply to this enquiry.</p><button class="go" type="submit">Send enquiry</button><div class="ok" id="ok" hidden></div></form></div>'+
- '<div class="foot"><b>Box Connect Mfg</b>Bhiwandi, Maharashtra<br>'+MAIL+'<br>Made on order<br><br>Draft for layout. Many photos are stand-ins, not our boxes.</div>';
+ '<div class="foot"><img src="assets/logo-cube.svg" width="56" height="56" alt=""><b>Box Connect Manufacturing Private Limited</b>Bhiwandi, Maharashtra<br>'+MAIL+'<br>Made on order</div>';
 document.getElementById('out').appendChild(P);
 
 /* film at the top: rolls round and round without sound while it is on the screen. A tap pauses it, another tap carries on.
@@ -271,13 +280,16 @@ function move(s,by){var q=near(s,by);if(q[0]!==pick[s.i]){pick[s.i]=q[0];mark(s)
 function centre(b,smooth){var sp=b.parentNode;sp.scrollTo({left:b.offsetLeft-(sp.clientWidth-b.offsetWidth)/2,behavior:smooth&&!reduce?'smooth':'auto'})}
 function mark(s){s.el.querySelectorAll('.th').forEach(function(x,j){x.setAttribute('aria-current',j===pick[s.i])})}
 /* A photo changes only on a clean tap (next) or a clear sideways swipe (next or back). There are no timers.
-   Any other drag over the photo, such as scrolling, does nothing. */
+   Any other drag over the photo, such as scrolling, does nothing. Two fingers zoom the page as anywhere else:
+   a pinch never changes the photo, and while zoomed in a drag moves the view instead of the photo. */
+var vv=window.visualViewport;function zoomed(){return !!vv&&vv.scale>1.05}
+if(vv)vv.addEventListener('resize',function(){document.documentElement.classList.toggle('zoomed',zoomed())});
 function wire(s,i){
- var sx=null,sy=0,swiped=false,el=s.stack;
- el.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY;swiped=false});
- el.addEventListener('pointermove',function(e){if(sx===null)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>22&&Math.abs(dx)>Math.abs(dy)*1.5){sx=null;swiped=true;move(s,dx<0?1:-1)}}); /* one photo per swipe, without waiting for the finger to lift */
- el.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=null;swiped=Math.abs(dx)>10||Math.abs(dy)>10});
- el.addEventListener('pointercancel',function(){sx=null;swiped=true});
+ var sx=null,sy=0,swiped=false,el=s.stack,fingers=0;
+ el.addEventListener('pointerdown',function(e){if(e.pointerType==='touch')fingers++;if(fingers>1){sx=null;swiped=true;return}sx=e.clientX;sy=e.clientY;swiped=false});
+ el.addEventListener('pointermove',function(e){if(sx===null||fingers>1||zoomed())return;var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>22&&Math.abs(dx)>Math.abs(dy)*1.5){sx=null;swiped=true;move(s,dx<0?1:-1)}}); /* one photo per swipe, without waiting for the finger to lift */
+ el.addEventListener('pointerup',function(e){if(e.pointerType==='touch')fingers=Math.max(0,fingers-1);if(sx===null)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=null;swiped=Math.abs(dx)>10||Math.abs(dy)>10});
+ el.addEventListener('pointercancel',function(e){if(e.pointerType==='touch')fingers=Math.max(0,fingers-1);sx=null;swiped=true});
  el.addEventListener('click',function(){if(swiped){swiped=false;return}step(s,1)});
  el.addEventListener('keydown',function(e){var k=e.key;if(k==='Enter'||k===' '){e.preventDefault();step(s,1)}else if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();move(s,k==='ArrowRight'?1:-1)}});
 }
