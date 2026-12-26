@@ -13,7 +13,7 @@
 <meta name="description" content="Box Connect Manufacturing, Bhiwandi. Wooden, suede, rexin and MDF boxes, jewellery and gift boxes, and display props, made on order.">
 <link rel="icon" type="image/svg+xml" href="assets/logo-cube.svg">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@400;500&display=swap">
 <style>
 /* Scroll story: a hero box that opens, then a photo that stays put while the category list scrolls past it. Each category carries a strip of its pieces. */
 :root{--sbg:#E6E1DA}
@@ -22,7 +22,7 @@ html{overflow-anchor:none}
 body{margin:0;background:var(--sbg);
   padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 @media (min-width:600px){body{padding-block:32px}.phone{box-shadow:0 20px 50px -20px rgba(29,22,24,.35)}}
-.phone{--bg:#F2F0EC;--ink:#1D1618;--mute:#6C6366;--acc:#6B1F34;--line:#DAD5CF;--btn:#6B1F34;--btnfg:#FFFFFF;--r:12px;--soon:#DDD8D1;--mat:#EAE5DD;--disp:'Bodoni Moda',serif;--body:'Jost',sans-serif;
+.phone{--bg:#F2F0EC;--ink:#1D1618;--mute:#6C6366;--acc:#6B1F34;--line:#DAD5CF;--btn:#6B1F34;--btnfg:#FFFFFF;--r:12px;--soon:#DDD8D1;--mat:#EAE5DD;--disp:'Cormorant Garamond',serif;--body:'Jost',sans-serif;
   width:min(100%,480px);margin:0 auto;overflow:hidden;overflow:clip;position:relative;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--body)}
 .phone *{min-width:0;box-sizing:border-box}
 .phone h1,.phone h2,.phone h3,.phone p{margin:0}
@@ -34,7 +34,7 @@ body{margin:0;background:var(--sbg);
 /* The landing: a slim logo, then the box straight away, the line under it. Its colour is the film's own backdrop, so the box stands on the page and no rectangle shows. A new film needs its backdrop colour here. */
 .hero{display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top,0px)) 22px 0;text-align:center;background:linear-gradient(#F0EFEA 55%,var(--bg))}
 .hero .logo{display:block;width:272px;height:auto;margin:0 auto}
-.phone .hero h1{font:italic 500 1.75rem/1.12 var(--disp);margin-top:2px;text-wrap:balance}
+.phone .hero h1{font:600 2.08rem/1.06 var(--disp);letter-spacing:-.015em;margin-top:2px;text-wrap:balance}
 .vid{width:calc(100% + 44px);margin:6px -22px 0;aspect-ratio:1/1;
   -webkit-mask-image:linear-gradient(#0000,#000 14%,#000 94%,#0000);mask-image:linear-gradient(#0000,#000 14%,#000 94%,#0000)}
 .vid img,.vid video{display:block;width:100%;height:100%;object-fit:cover}
@@ -51,7 +51,7 @@ body{margin:0;background:var(--sbg);
 .story{margin-top:26px;padding:0 20px;display:grid;gap:64px}
 .srow{min-width:0}
 .bx{position:relative;border-radius:14px;overflow:hidden;background:var(--mat);padding-top:86px}
-.bx h2{position:absolute;left:20px;top:18px;width:11rem;font:italic 500 1.75rem/1.08 var(--disp);z-index:4}
+.bx h2{position:absolute;left:20px;top:18px;width:11rem;font:600 1.95rem/1 var(--disp);letter-spacing:-.015em;z-index:4}
 .op{position:absolute;right:8px;top:8px;z-index:5;min-height:44px;padding:0 12px;border:0;background:none;color:var(--acc);text-decoration:underline;text-underline-offset:3px}
 .phone .op{font-size:.9rem}
 .stack{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:var(--mat);touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -75,12 +75,12 @@ body{margin:0;background:var(--sbg);
 .mul.lift{filter:brightness(1.13)}
 .slot{display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:18%;color:var(--mute);font-size:.86rem;line-height:1.4}
 .slot:before{content:'';position:absolute;inset:14px;border:1px dashed var(--mute);border-radius:6px;opacity:.5}
-.slot b{font:italic 500 1.25rem/1.15 var(--disp);color:var(--ink)}
+.slot b{font:600 1.45rem/1.1 var(--disp);color:var(--ink)}
 .segs{display:flex;gap:4px;height:2px;margin-top:14px}
 .segs i{flex:1;background:var(--line);border-radius:2px;transition:background .3s}
 .segs i.on{background:var(--acc)}
-.cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px;min-height:2.7em}
-.cap b{display:block;font:italic 500 1.12rem/1.2 var(--disp)}
+.cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px;min-height:2.75rem}
+.cap b{display:block;font:600 1.32rem/1.02 var(--disp);letter-spacing:-.01em}
 .cap span{font-size:.8rem;color:var(--mute)}
 .cap em{font-style:normal;font-size:.76rem;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
 .src{position:absolute;left:8px;bottom:8px;z-index:4;background:rgba(29,22,24,.82);color:#fff;font-size:.68rem;padding:3px 8px;border-radius:99px}
@@ -100,11 +100,11 @@ body{margin:0;background:var(--sbg);
 .more{padding:34px 28px 0}
 .phone .more h2{font-size:.66rem;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
 .more div{border-top:1px solid var(--line);padding:16px 0 14px}
-.more h3{font:italic 500 1.4rem/1.1 var(--disp)}
+.more h3{font:600 1.6rem/1.05 var(--disp)}
 .phone .more p{color:var(--mute);font-size:.92rem;margin:4px 0 2px}
 
 .formwrap{padding:34px 24px 0}
-.formwrap h2{font:500 1.4rem/1.15 var(--disp)}
+.formwrap h2{font:600 1.65rem/1.1 var(--disp);letter-spacing:-.015em}
 .phone label{display:block;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;margin-top:14px;color:var(--mute)}
 .phone .formwrap input,.phone .formwrap textarea{background:transparent;border:0;border-bottom:1px solid var(--ink);padding:8px 0}
 .phone .note{margin-top:16px;font-size:.76rem;color:var(--mute)}
@@ -115,6 +115,47 @@ body{margin:0;background:var(--sbg);
 .foot img{display:block;margin:0 auto 14px}
 .foot a{color:var(--acc);text-underline-offset:3px}
 .foot b{display:block;text-wrap:balance;color:var(--ink);font-weight:500;letter-spacing:.2em;text-transform:uppercase;margin-bottom:4px}
+
+/* arrows on the photo: only on computers, and only while the mouse is over the photo or a key is used. Phones swipe instead */
+.ar{display:none}
+/* ===== COMPUTERS =====  Everything above is the phone page. This only rearranges the same pieces on a wide screen: photo on the left, its name and all the other boxes on the right. */
+@media (min-width:900px) and (min-height:560px){
+body{padding-block:0;background:#F2F0EC}
+.phone{width:min(100%,1280px);box-shadow:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:1fr auto auto 1fr;column-gap:24px;padding:28px 48px 0;text-align:left;background:none}
+.hero .logo{grid-area:2/1;width:min(100%,340px);margin:0}
+.phone .hero h1{grid-area:3/1;font-size:clamp(2.9rem,4.9vw,4.4rem);line-height:1.02;margin-top:30px}
+.phone .fb{grid-area:4/1;width:auto;justify-self:start;margin:10px 0 0;padding:0}
+.vid,.vid.film{grid-area:1/2/-1/3;align-self:center;justify-self:end;width:min(100%,calc((100vh - 170px)*1.333),680px);margin:0}
+.vid.film{-webkit-mask-image:linear-gradient(90deg,#0000,#000 15%,#000 85%,#0000),linear-gradient(#0000,#000 12%,#000 80%,#0000),radial-gradient(ellipse 40% 24% at 42% 84%,#000 62%,#0000);-webkit-mask-composite:source-in,source-over;mask-image:linear-gradient(90deg,#0000,#000 15%,#000 85%,#0000),linear-gradient(#0000,#000 12%,#000 80%,#0000),radial-gradient(ellipse 40% 24% at 42% 84%,#000 62%,#0000);mask-composite:intersect,add}
+.phone .range{margin-top:34px;padding:0 48px;text-align:left}
+.story{margin-top:30px;padding:0 48px;gap:104px}
+.srow{display:grid;grid-template-columns:clamp(400px,min(54%,calc(100vh - 130px)),660px) minmax(0,1fr);grid-template-areas:"lf cap" "lf d" "lf lk" "lf strip";grid-template-rows:auto auto auto 1fr;column-gap:44px;align-items:start}
+.lf{grid-area:lf}.bx{padding-top:78px}.cap{grid-area:cap}.srow .d{grid-area:d}.srow .lk{grid-area:lk;justify-self:start}.strip{grid-area:strip}
+.bx h2{width:auto;left:26px;top:20px;font-size:2.4rem}
+.op{right:16px;top:12px}.phone .op{font-size:1rem}.zb{right:17px;top:50px}
+.cap{margin-top:14px;min-height:4.1rem}.cap b{font-size:1.95rem}.cap span{font-size:.95rem}.cap em{font-size:.9rem}
+.phone .d{font-size:1rem;margin-top:10px}.lk{font-size:1rem}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:16px 12px;overflow:visible;margin:18px 0 0;padding:0}
+.th:hover{color:var(--ink)}.th i{transition:box-shadow .15s}.th:not([aria-current="true"]):hover i{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--mute)}
+.op:hover,.lk:hover,.foot a:hover{text-decoration-thickness:2px}
+.formwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);column-gap:44px;padding:110px 48px 0}
+.formwrap h2{font-size:3rem}
+#f{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}#f>*{grid-column:1/-1}
+#f label{margin-top:20px}#f label[for=n],#f label[for=e]{margin-top:8px;grid-row:1}#f #n,#f #e{grid-row:2}
+#f label[for=n],#f #n{grid-column:1}#f label[for=e],#f #e{grid-column:2}
+.go{width:auto;justify-self:start;padding:15px 44px;margin-top:18px}.go:hover{filter:brightness(1.2)}
+.foot{padding:80px 24px 48px}
+.more{padding:90px 48px 0}
+}
+/* small laptops: five boxes in a line, so the grid does not run far below the photo */
+@media (min-width:900px) and (max-width:1199px) and (min-height:560px){.srow{column-gap:32px}.story{padding:0 36px}.cap{min-height:4.75rem}.cap b{font-size:1.55rem}.strip{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 9px}}
+@media (min-width:900px) and (min-height:560px) and (hover:hover){
+.ar{display:grid;place-items:center;position:absolute;top:calc(50% + 17px);z-index:5;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:rgba(242,240,236,.9);color:var(--acc);opacity:0;transition:opacity .15s}
+.ar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ar.bk{left:14px}.ar.fw{right:14px}
+.bx:hover .ar,.ar:focus-visible{opacity:1}.ar:hover{background:#fff}.zin .ar{display:none}
+}
 @media (prefers-reduced-motion:reduce){.sl.act,.sl img,.op,.in{transition:none}}
 </style></head><body>
 
@@ -224,8 +265,9 @@ function pic(x,alt,lazy){return '<img src="'+still(x)+'" alt="'+alt+'" draggable
 var pick=CATS.map(function(){return 0}),at=CATS.map(function(){return 0});
 function piece(i,j){return CATS[i].p[j]}
 function row(c,i){
- return '<section class="srow"><div class="bx"><h2>'+c.t+'</h2><button class="op" type="button"></button><div class="stack"></div><button class="zb" type="button" aria-label="Zoom in" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5M7.8 10.5h5.4"/><path class="pl" d="M10.5 7.8v5.4"/></svg></button></div>'+
-  '<div class="segs" aria-hidden="true"></div><div class="cap"><div aria-live="polite"><b></b><span></span></div><em></em></div>'+
+ return '<section class="srow"><div class="lf"><div class="bx"><h2>'+c.t+'</h2><button class="op" type="button"></button><div class="stack"></div><button class="zb" type="button" aria-label="Zoom in" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5M7.8 10.5h5.4"/><path class="pl" d="M10.5 7.8v5.4"/></svg></button>'+
+  '<button class="ar bk" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ar fw" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>'+
+  '<div class="segs" aria-hidden="true"></div></div><div class="cap"><div aria-live="polite"><b></b><span></span></div><em></em></div>'+
   (c.p.length>1?'<div class="strip">'+c.p.map(function(p,j){var x=p.m[0];return '<button class="th'+(p.soon?' soon':'')+'" type="button" aria-current="'+(j===0)+'"><i>'+(x.slot?'':pic(x,'',1))+'</i>'+p.n+'</button>'}).join('')+'</div>':'')+
   '<p class="d">'+c.d+'</p><button class="lk" type="button">Enquire about this</button></section>';
 }
@@ -357,10 +399,13 @@ function wire(s,i){
 }
 S.forEach(function(s,i){
  wire(s,i);
+ s.el.querySelector('.bk').addEventListener('click',function(){move(s,-1)});s.el.querySelector('.fw').addEventListener('click',function(){move(s,1)});
  s.op.addEventListener('click',function(){show(i,at[i]?0:1)});
  s.el.querySelectorAll('.th').forEach(function(b,j){b.addEventListener('click',function(){pick[i]=j;mark(s);centre(b,true);show(i,0)})});
  s.el.querySelector('.lk').addEventListener('click',function(){var p=piece(i,pick[i]);ask(CATS[i].t+(p.soon?'':' ('+p.n.toLowerCase()+')'))});
 });
+/* a zoomed photo goes back to whole when the window changes width */
+var ww=innerWidth;window.addEventListener('resize',function(){if(innerWidth!==ww){ww=innerWidth;S.forEach(function(s){fit(s,1)})}});
 /* photos load shortly before they come into view; videos rest when out of view */
 if('IntersectionObserver' in window){var eye=new IntersectionObserver(function(es){es.forEach(function(e){
   var s=S.filter(function(x){return x.bx===e.target})[0];
