@@ -22,7 +22,7 @@ html{overflow-anchor:none}
 body{margin:0;background:var(--sbg);
   padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 @media (min-width:600px){body{padding-block:32px}.phone{box-shadow:0 20px 50px -20px rgba(29,22,24,.35)}}
-.phone{--bg:#F2F0EC;--ink:#1D1618;--mute:#6C6366;--acc:#6B1F34;--line:#DAD5CF;--btn:#6B1F34;--btnfg:#FFFFFF;--r:12px;--soon:#DDD8D1;--mat:#EAE5DD;--disp:'Cormorant Garamond',serif;--body:'Jost',sans-serif;
+.phone{--bg:#F2F0EC;--ink:#1D1618;--mute:#6C6366;--acc:#6B1F34;--line:#DAD5CF;--btn:#6B1F34;--btnfg:#FFFFFF;--r:12px;--soon:#DDD8D1;--mat:#D9CBB8;--scene:radial-gradient(ellipse 95% 95% at 38% 34%,#EBDFD0 0%,#E6D9C9 22%,#D5C6B4 50%,#BFAE9B 78%,#B2A18E 100%);--pt:86px;--disp:'Cormorant Garamond',serif;--body:'Jost',sans-serif;
   width:min(100%,480px);margin:0 auto;overflow:hidden;overflow:clip;position:relative;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--body)}
 .phone *{min-width:0;box-sizing:border-box}
 .phone h1,.phone h2,.phone h3,.phone p{margin:0}
@@ -50,11 +50,11 @@ body{margin:0;background:var(--sbg);
    Only the film at the top moves by itself; everything else waits for a tap or swipe, and the main box never changes size. */
 .story{margin-top:26px;padding:0 20px;display:grid;gap:64px}
 .srow{min-width:0}
-.bx{position:relative;border-radius:14px;overflow:hidden;background:var(--mat);padding-top:86px}
+.bx{position:relative;border-radius:14px;overflow:hidden;background:var(--scene);padding-top:var(--pt)}
 .bx h2{position:absolute;left:20px;top:18px;width:11rem;font:600 1.95rem/1 var(--disp);letter-spacing:-.015em;z-index:4}
 .op{position:absolute;right:8px;top:8px;z-index:5;min-height:44px;padding:0 12px;border:0;background:none;color:var(--acc);text-decoration:underline;text-underline-offset:3px}
 .phone .op{font-size:.9rem}
-.stack{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:var(--mat);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stack{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .zoomed .stack{touch-action:auto} /* zoomed in with two fingers: the phone pans the photo freely, a drag no longer changes it */
 .many .stack{cursor:pointer}
 /* zoomed in on the photo: a finger or the mouse moves it around inside its frame */
@@ -62,11 +62,16 @@ body{margin:0;background:var(--sbg);
 /* up under Open the box, so it never covers a corner of a wide box */
 .zb{position:absolute;right:9px;top:44px;z-index:5;width:44px;height:42px;padding:0;border:0;background:none;color:var(--acc);display:grid;place-items:center}
 .zb[hidden]{display:none}.zb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}.zin .zb .pl{display:none}
+/* zoomed in: the photo uses the whole card, so nothing is cut off in a straight line under the title. The title steps aside until the photo is whole again */
+.bx h2,.op{transition:opacity .2s}.zin h2,.zin .op{opacity:0;pointer-events:none}
+.zin .stack:not(.soft){overflow:visible}
+.zin .zb{background:rgba(242,240,236,.88);border-radius:50%;height:44px}
 /* soft top for photos that have their own backdrop; cut-out photos (mul) melt into the card without it */
 .soft{-webkit-mask-image:linear-gradient(#0000,#000 5%);mask-image:linear-gradient(#0000,#000 5%)} /* keep it short: tall trays start 7% down, a longer fade washes them out */
 .soft .sl img{transform:scale(1.02)}
 .d{color:var(--mute)}.phone .d{font-size:.92rem;line-height:1.4;margin-top:8px}
-.sl{position:absolute;inset:0;opacity:0;visibility:hidden;background:var(--mat)}
+/* the warm backdrop belongs to the card, not to the photos. Our own photos are cut-outs with their shadow (assets/cut/), so changing --scene changes the backdrop behind every one of them. Each slide carries the lower part of the same picture, so the card shows no seam */
+.sl{position:absolute;inset:0;opacity:0;visibility:hidden;background:var(--scene) 0 100%/100% calc(100% + var(--pt)) no-repeat}
 .sl.prev{opacity:1;visibility:visible;z-index:1}
 .sl.act{opacity:1;visibility:visible;z-index:2;transition:opacity .2s}
 .sl.first{transition:none}
@@ -88,7 +93,7 @@ body{margin:0;background:var(--sbg);
 .strip::-webkit-scrollbar{display:none}
 .th{flex:0 0 92px;border:0;padding:0;background:none;color:var(--mute);text-align:left;font-size:.78rem;line-height:1.25}
 .phone .th{font-size:.78rem;line-height:1.25}
-.th i{display:block;position:relative;aspect-ratio:1/1;border-radius:8px;overflow:hidden;background:var(--mat);margin-bottom:6px;box-shadow:0 0 0 1px var(--bg)}
+.th i{display:block;position:relative;aspect-ratio:1/1;border-radius:8px;overflow:hidden;background:var(--scene);margin-bottom:6px;box-shadow:0 0 0 1px var(--bg)}
 .th img{display:block;width:100%;height:100%;object-fit:cover}
 .th[aria-current="true"]{color:var(--ink)}
 .th[aria-current="true"] i{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--det,var(--acc))}
@@ -131,7 +136,7 @@ body{padding-block:0;background:#F2F0EC}
 .phone .range{margin-top:34px;padding:0 48px;text-align:left}
 .story{margin-top:30px;padding:0 48px;gap:104px}
 .srow{display:grid;grid-template-columns:clamp(400px,min(54%,calc(100vh - 130px)),660px) minmax(0,1fr);grid-template-areas:"lf cap" "lf d" "lf lk" "lf strip";grid-template-rows:auto auto auto 1fr;column-gap:44px;align-items:start}
-.lf{grid-area:lf}.bx{padding-top:78px}.cap{grid-area:cap}.srow .d{grid-area:d}.srow .lk{grid-area:lk;justify-self:start}.strip{grid-area:strip}
+.lf{grid-area:lf}.bx{--pt:78px}.cap{grid-area:cap}.srow .d{grid-area:d}.srow .lk{grid-area:lk;justify-self:start}.strip{grid-area:strip}
 .bx h2{width:auto;left:26px;top:20px;font-size:2.4rem}
 .op{right:16px;top:12px}.phone .op{font-size:1rem}.zb{right:17px;top:50px}
 .cap{margin-top:14px;min-height:4.1rem}.cap b{font-size:1.95rem}.cap span{font-size:.95rem}.cap em{font-size:.9rem}
@@ -167,9 +172,9 @@ var DRAFT=false;
 var HERO={photo:'a_open',video:'film.mp4',poster:'film',alt:'A white box opens, the foam unfolds, and a wooden watch box is lifted out and opened'};
 var ALL=[
  {t:'Wooden boxes',d:'Lacquered, polished and lined, for watches, jewellery and gifts.',p:[
-  {n:'Long watch box',m:[['real/wood-closed','Closed'],['real/wood-open','Open'],['real/wood-top','Lid, from above'],['real/wood-side','Open, from the side'],['real/wood-side-2','Open, from the other side'],['real/wood-lid-up','Lid raised'],['real/wood-hinges','Hinges at the back']]},
   {n:'Glass-lid box with gold border',m:[['real/glass-lid-box-closed-paired','Closed'],['real/glass-lid-box-open','Open'],['real/glass-lid-box-top','Lid, from above'],['real/glass-lid-box-side-1','Open, from the side'],['real/glass-lid-box-side-2','Open, from the other side'],['real/glass-lid-box-back','Hinges at the back']]},
   {n:'Lacquered watch box',m:[['a_closed_clean','Closed'],['a_open','Open'],['a_top','Croc-texture lid'],['a_side_clean','Open, from the side'],['a_foam','Packed in foam'],['a_white','Outer box'],['a_set_clean','Outer box, opened']]},
+  {n:'Long watch box',m:[['real/wood-closed','Closed'],['real/wood-open','Open'],['real/wood-top','Lid, from above'],['real/wood-side','Open, from the side'],['real/wood-side-2','Open, from the other side'],['real/wood-lid-up','Lid raised'],['real/wood-hinges','Hinges at the back']]},
   {n:'Red gloss box',m:[['web/wood-red-1','Closed, with lock and key'],['web/wood-red-2','Mirror and ring rolls inside']]},
   {n:'Blue lacquer box',m:[['web/wood-blue-1','Closed'],['web/wood-blue-2','Open'],['web/wood-blue-3','Outer box']]},
   {n:'Black lacquer box',m:[['web/wood-black-1','Closed'],['web/wood-black-2','Open'],['web/wood-black-3','Outer box']]},
@@ -258,17 +263,40 @@ var CATS=ALL.filter(function(c){return c.p.length}),MORE=ALL.filter(function(c){
 var MAIL='sales@boxconnectmfg.co.in',FORM_KEY='b50f809a-79a2-4024-bc23-03e66bcabaf8',reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function piece(i,j){return CATS[i].p[j]}
 function isV(x){return /\.mp4$/.test(x.f||'')}
-function still(x){return 'assets/'+(isV(x)?x.f.replace(/mp4$/,'jpg'):x.f+'.jpg')}
+/* our own photos: see-through cut-outs in assets/cut/ (1440 px, one size for card, thumbnail and zoom). real/ keeps the same photos on the old plain backdrop */
+function cut(x){return /^real\/|^a_(closed_clean|open|side_clean|top)$/.test(x.f||'')}
+/* redone from the full-size originals: assets/new/, with a sharper -zoom copy that loads only when somebody zooms in */
+var FRESH={};['premium-watch-box-closed-paired','premium-watch-box-open','black-drawer-box-with-sleeve','navy-lizard-box-closed-paired','black-octagonal-jewellery-box-closed-paired','green-herringbone-box-closed-paired','copper-olive-watch-box-closed-paired'].forEach(function(f){FRESH['real/'+f]=1});
+/* 2 = one sharp file for both card and zoom, no -zoom copy (an artifact holds 512 files at most) */
+'premium-watch-box-angled premium-watch-box-side-2 premium-watch-box-back premium-watch-box-outer-box premium-watch-box-top-with-outer-box copper-olive-watch-box-open copper-olive-watch-box-top copper-olive-watch-box-side-1 copper-olive-watch-box-side-2 copper-olive-watch-box-back black-drawer-box-closed black-drawer-box-open black-drawer-box-top navy-lizard-box-open navy-lizard-box-side-1 navy-lizard-box-back black-octagonal-jewellery-box-open black-octagonal-jewellery-box-back green-herringbone-box-open green-herringbone-box-top green-herringbone-box-angled green-herringbone-box-side-2 green-herringbone-box-back'.split(' ').forEach(function(f){FRESH['real/'+f]=2});
+/* backdrop colour of a box, by its name on the page. A box that is not listed keeps the warm beige (--scene). centre, middle, edge are the 1st, 9th and last colours */
+var SCENES=(function(){var g='radial-gradient(ellipse 95% 95% at 38% 34%,',
+ rose=g+'#F2DDD2 0%,#EED5C9 12.5%,#E9CCBF 25%,#E4C2B4 37.5%,#DDB8A9 50%,#D5AD9D 62.5%,#CCA190 75%,#C29482 87.5%,#B68674 100%)',
+ honey=g+'#F2E4C8 0%,#EFDEBD 12.5%,#EAD7B1 25%,#E4CEA5 37.5%,#DEC598 50%,#D6BA8B 62.5%,#CDAE7D 75%,#C1A06F 87.5%,#B59160 100%)',
+ blue=g+'#DEE6EB 0%,#D4DEE5 12.5%,#CAD6DE 25%,#BFCDD7 37.5%,#B3C3CF 50%,#A7B9C6 62.5%,#9AADBD 75%,#8DA2B2 87.5%,#7F95A7 100%)',
+ ivory=g+'#F3EAD9 0%,#F0E5D1 12.5%,#EBDEC7 25%,#E6D7BD 37.5%,#E0CFB2 50%,#D9C6A6 62.5%,#D0BB99 75%,#C6AF8C 87.5%,#BBA27D 100%)',
+ clay=g+'#EFD8C7 0%,#EBCFBB 12.5%,#E5C5AE 25%,#DFBBA2 37.5%,#D8B096 50%,#D0A58A 62.5%,#C69A7E 75%,#BC8E71 87.5%,#B08265 100%)',
+ sage=g+'#EDEDE0 0%,#E7E7D7 12.5%,#DFE1CE 25%,#D6D9C3 37.5%,#CDD0B8 50%,#C2C6AC 62.5%,#B6BB9F 75%,#A9AE92 87.5%,#9BA083 100%)',
+ teal=g+'#D5E1DE 0%,#CADAD6 12.5%,#BFD2CE 25%,#B4C9C5 37.5%,#A8C0BB 50%,#9CB6B0 62.5%,#8FAAA5 75%,#829E99 87.5%,#75918C 100%)';
+ /* the owner's own choices, 27 Dec 2026 */
+ return {'Long watch box':honey,'Glass-lid box with gold border':clay,'Lacquered watch box':ivory,
+  'Premium two-watch box':honey,'Burgundy satin watch box':rose,'Copper and olive watch box':ivory,'Black cloth watch box':blue,'Cream lotus watch box':clay,'Black drawer box with ribbon':honey,'Black croc watch box':honey,'Brown leatherette watch box':ivory,
+  'Navy lizard case with clasp':honey,'Long brown case with clasp':ivory,'Brown check rexin box':ivory,
+  'Black octagonal box':honey,'Orange flap box':ivory,'Navy magnetic jewellery box':rose,'Pink ring box':ivory,
+  'Pen box with sleeve':clay,'Green herringbone box':sage,'Red herringbone box':rose,'Big red gift box':honey,
+  'Red suede box':rose,'Navy croc rexin box':blue,'Stone print case with gold handle':clay,'Teal print case':teal,'Maroon and gold print case':rose,'Maroon damask box':ivory}})();
+function tint(el,p){if(SCENES[p.n])el.style.setProperty('--scene',SCENES[p.n]);else el.style.removeProperty('--scene')}
+function still(x){return FRESH[x.f]?'assets/new/'+x.f.replace('real/','')+'.webp':cut(x)?'assets/cut/'+x.f.replace('real/','')+'.webp':'assets/'+(isV(x)?x.f.replace(/mp4$/,'jpg'):x.f+'.jpg')}
 /* photos on a plain white or near-white backdrop melt into the card colour; the rest keep their backdrop */
-function blend(x){return /^web\//.test(x.f||'')&&!/velvet-2|window-1|suit-case|mdf-black|rosewatch|jew-set-[23]/.test(x.f)||/^a_(closed_clean|open)$/.test(x.f||'')}
-function pic(x,alt,lazy){return '<img src="'+still(x)+'" alt="'+alt+'" draggable="false"'+(lazy?' loading="lazy"':'')+(blend(x)?' class="mul'+(/^a_/.test(x.f)?' lift':'')+'"':'')+(x.pos?' style="object-position:'+x.pos+'"':'')+'>'}
+function blend(x){return /^web\//.test(x.f||'')&&!/velvet-2|window-1|suit-case|mdf-black|rosewatch|jew-set-[23]/.test(x.f)||/^a_(foam|white|set_clean)$/.test(x.f||'')}
+function pic(x,alt,lazy){return '<img src="'+still(x)+'" alt="'+alt+'" draggable="false"'+(lazy?' loading="lazy"':FRESH[x.f]===1?' data-big="'+still(x).replace('.webp','-zoom.webp')+'"':'')+(blend(x)?' class="mul'+(/^a_/.test(x.f)?' lift':'')+'"':'')+(x.pos?' style="object-position:'+x.pos+'"':'')+'>'}
 var pick=CATS.map(function(){return 0}),at=CATS.map(function(){return 0});
 function piece(i,j){return CATS[i].p[j]}
 function row(c,i){
  return '<section class="srow"><div class="lf"><div class="bx"><h2>'+c.t+'</h2><button class="op" type="button"></button><div class="stack"></div><button class="zb" type="button" aria-label="Zoom in" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5M7.8 10.5h5.4"/><path class="pl" d="M10.5 7.8v5.4"/></svg></button>'+
   '<button class="ar bk" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ar fw" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>'+
   '<div class="segs" aria-hidden="true"></div></div><div class="cap"><div aria-live="polite"><b></b><span></span></div><em></em></div>'+
-  (c.p.length>1?'<div class="strip">'+c.p.map(function(p,j){var x=p.m[0];return '<button class="th'+(p.soon?' soon':'')+'" type="button" aria-current="'+(j===0)+'"><i>'+(x.slot?'':pic(x,'',1))+'</i>'+p.n+'</button>'}).join('')+'</div>':'')+
+  (c.p.length>1?'<div class="strip">'+c.p.map(function(p,j){var x=p.m[0];return '<button class="th'+(p.soon?' soon':'')+'" type="button" aria-current="'+(j===0)+'"'+(SCENES[p.n]?' style="--scene:'+SCENES[p.n]+'"':'')+'><i>'+(x.slot?'':pic(x,'',1))+'</i>'+p.n+'</button>'}).join('')+'</div>':'')+
   '<p class="d">'+c.d+'</p><button class="lk" type="button">Enquire about this</button></section>';
 }
 var P=document.createElement('div');P.className='phone';
@@ -329,7 +357,7 @@ var S=[].map.call(P.querySelectorAll('.srow'),function(el,i){var q=function(x){r
 function slide(s,i,j,k){ /* built the first time it is needed, so the page stays light */
  var id=i+'-'+j+'-'+k;if(s.made[id])return s.made[id];
  var p=piece(i,j),x=p.m[k],d=document.createElement('div'),alt=CATS[i].t+', '+p.n.toLowerCase()+(x.c?', '+x.c.toLowerCase():'');
- d.className='sl'+(x.slot?' slot':'');
+ d.className='sl'+(x.slot?' slot':'');tint(d,p);
  d.innerHTML=x.slot?'<b>'+(p.soon?p.n:'Your video here')+'</b>'+x.slot:isV(x)?'<video src="assets/'+x.f+'" poster="'+still(x)+'" muted playsinline loop preload="none" aria-label="'+alt+'"'+(reduce?' controls':'')+'></video>':pic(x,alt);
  s.stack.appendChild(d);return s.made[id]=d;
 }
@@ -345,7 +373,7 @@ function show(i,k){
   if(t!==s.ticket||d===s.cur)return;
   s.stack.querySelectorAll('.prev').forEach(function(o){o.classList.remove('prev')});
   if(s.cur){var ov=vid_(s);if(ov)ov.pause();s.cur.classList.remove('act');s.cur.classList.add('prev')}
-  s.stack.classList.toggle('soft',!x.slot&&!blend(x));d.classList.toggle('first',!s.cur);void d.offsetWidth;d.classList.add('act');s.cur=d;
+  tint(s.bx,p);s.stack.classList.toggle('soft',!x.slot&&!blend(x)&&!cut(x));d.classList.toggle('first',!s.cur);void d.offsetWidth;d.classList.add('act');s.cur=d;
   var v=vid_(s);if(v){v.currentTime=0;play(s)}
   var q=near(s,1);slide(s,i,q[0],q[1]);if(k>0&&k+2<n)slide(s,i,j,k+2); /* the next photo is ready before it is asked for */
  }
@@ -357,15 +385,14 @@ function near(s,by){var c=CATS[s.i].p,j=pick[s.i],k=at[s.i]+by;if(k>=0&&k<c[j].m
 function move(s,by){var q=near(s,by);if(q[0]!==pick[s.i]){pick[s.i]=q[0];mark(s);centre(s.el.querySelectorAll('.th')[q[0]],true)}show(s.i,q[1])}
 function centre(b,smooth){var sp=b.parentNode;sp.scrollTo({left:b.offsetLeft-(sp.clientWidth-b.offsetWidth)/2,behavior:smooth&&!reduce?'smooth':'auto'})}
 function mark(s){s.el.querySelectorAll('.th').forEach(function(x,j){x.setAttribute('aria-current',j===pick[s.i])})}
-/* Zoom, inside the photo's own frame, so the page never moves or changes height. The magnifier goes in and out, two fingers (or a trackpad pinch) zoom anywhere.
-   The new shoots have a sharper copy in assets/real/big/, fetched only when somebody zooms. */
+/* Zoom, inside the photo's own frame, so the page never moves or changes height. The magnifier goes in and out, two fingers (or a trackpad pinch) zoom anywhere. */
 function fit(s,z,x,y,soft){
  var im=s.cur&&s.cur.querySelector('img'),W=s.stack.clientWidth,H=s.stack.clientHeight;z=Math.max(1,Math.min(5,z));if(!im||(z===1&&s.z===1))return;
+ if(z>1&&im.dataset.big){var big=new Image();big.onload=function(){im.src=big.src};big.src=im.dataset.big;delete im.dataset.big}
  s.z=z;s.x=Math.min(0,Math.max(W-W*z,x||0));s.y=Math.min(0,Math.max(H-H*z,y||0));
  im.style.transformOrigin='0 0';im.style.transition=soft&&!reduce?'transform .25s':'none';
  im.style.transform=z===1?(s.stack.classList.contains('soft')?'translate(-1%,-1%) scale(1.02)':'none'):'translate('+s.x+'px,'+s.y+'px) scale('+z+')';
  s.bx.classList.toggle('zin',z>1);s.zb.setAttribute('aria-label',z>1?'Zoom out':'Zoom in');
- if(z>1.2&&!im.dataset.big){im.dataset.big=1;var m=/real\/(?!check|croc|suede|wood)([^\/]+)\.jpg$/.exec(im.src);if(m){var b=new Image();b.src='assets/real/big/'+m[1]+'.jpg';b.decode().then(function(){im.src=b.src},function(){})}}
 }
 function zoomAt(s,z,px,py,soft){z=Math.max(1,Math.min(5,z));fit(s,z,px-(px-s.x)*z/s.z,py-(py-s.y)*z/s.z,soft)} /* the spot under the fingers stays under the fingers */
 /* A photo changes only on a clean tap (next) or a clear sideways swipe (next or back). There are no timers.
